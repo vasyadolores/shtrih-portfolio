@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0b0f17;
+  --color-surface: #121826;
+  --color-surface-hover: #161e2f;
+  --color-surface-elevated: #182032;
+  --color-line: #232d42;
+  --color-line-strong: #2f3c56;
+
+  --color-ink: #e6ecf5;
+  --color-ink-muted: #93a1b8;
+  --color-ink-subtle: #66758f;
+
+  --color-mint: #22e5a8;
+  --color-mint-hover: #3cf0b7;
+  --color-cyan: #38bdf8;
+  --color-amber: #f5b749;
+  --color-coral: #f87171;
+  --color-wb: #d97af5;
+  --color-ozon: #5ba4ff;
+
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-sans: "Golos Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    letter-spacing: 0.008em;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #22e5a8;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark scrollbars for Windows desktop feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232d42;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #33425f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
